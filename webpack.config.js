@@ -1,20 +1,27 @@
 import path from "path";
+import { fileURLToPath } from "url";
 import HtmlWebpackPlugin from "html-webpack-plugin";
 import { CleanWebpackPlugin } from "clean-webpack-plugin";
 
+// эмуляция __dirname в ES-модулях
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 export default {
   mode: "development",
+  context: path.resolve(__dirname, "src"),
   entry: {
-    main: "./src/index.js",
-    stat: "./src/statistics.js",
+    main: "./index.js",
+    stat: "./statistics.js",
   },
   output: {
-    path: path.resolve("dist"),
+    path: path.resolve(__dirname, "dist"),
     filename: "[name].[contenthash].js",
+    clean: true, // можно оставить вместо CleanWebpackPlugin
   },
   plugins: [
     new HtmlWebpackPlugin({
-      template: "./src/index.html",
+      template: "./index.html",
     }),
     new CleanWebpackPlugin(),
   ],
