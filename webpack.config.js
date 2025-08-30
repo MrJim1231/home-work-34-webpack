@@ -39,6 +39,10 @@ export default {
       chunks: "all",
     },
   },
+  performance: {
+    maxAssetSize: 512000, // 500 KB
+    maxEntrypointSize: 512000, // 500 KB
+  },
   module: {
     rules: [
       {
