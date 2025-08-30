@@ -1,9 +1,11 @@
-const path = require("path");
+import path from "path";
 
-module.exports = {
-  entry: "./src/index.js",
+export default {
+  entry: "./src/index.js", // входной файл
   output: {
-    path: path.resolve(__dirname, "dist"),
-    filename: "bundle.js",
+    filename: "bundle.js", // собранный файл
+    path: path.resolve("dist"), // куда положить
+    clean: true, // очищает dist перед сборкой
   },
+  mode: "development", // или "production"
 };
