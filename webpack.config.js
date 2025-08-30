@@ -16,7 +16,7 @@ export default {
   },
   output: {
     path: path.resolve(__dirname, "dist"),
-    filename: "[name].[contenthash].js",
+    filename: "[name].[hash].js",
     // clean: true,
   },
   plugins: [
@@ -34,6 +34,16 @@ export default {
       {
         test: /\.(png|jpe?g|gif|svg|webp)$/i,
         type: "asset/resource",
+        generator: {
+          filename: "assets/images/[name].[hash][ext]",
+        },
+      },
+      {
+        test: /\.(woff|woff2|ttf|eot|otf)$/i,
+        type: "asset/resource",
+        generator: {
+          filename: "assets/fonts/[name].[hash][ext]",
+        },
       },
     ],
   },
