@@ -12,5 +12,9 @@ export default {
     filename: "[name].[contenthash].js",
     clean: true,
   },
-  plugins: [new HtmlWebpackPlugin()],
+  plugins: [
+    new HtmlWebpackPlugin({
+      template: "./src/index.html",
+    }),
+  ],
 };
