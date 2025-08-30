@@ -17,7 +17,7 @@ export default {
   output: {
     path: path.resolve(__dirname, "dist"),
     filename: "[name].[contenthash].js",
-    clean: true, // можно оставить вместо CleanWebpackPlugin
+    // clean: true,
   },
   plugins: [
     new HtmlWebpackPlugin({
@@ -30,6 +30,10 @@ export default {
       {
         test: /\.css$/,
         use: ["style-loader", "css-loader"],
+      },
+      {
+        test: /\.(png|jpe?g|gif|svg|webp)$/i,
+        type: "asset/resource",
       },
     ],
   },
