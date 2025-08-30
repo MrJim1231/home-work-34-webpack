@@ -1,4 +1,5 @@
 import path from "path";
+import HtmlWebpackPlugin from "html-webpack-plugin";
 
 export default {
   mode: "development",
@@ -8,7 +9,8 @@ export default {
   },
   output: {
     path: path.resolve("dist"),
-    filename: "[name].bundle.js",
-    // clean: true,
+    filename: "[name].[contenthash].js",
+    clean: true,
   },
+  plugins: [new HtmlWebpackPlugin()],
 };
