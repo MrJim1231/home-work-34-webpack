@@ -49,6 +49,10 @@ export default {
         test: /\.xml$/,
         use: ["xml-loader"],
       },
+      {
+        test: /\.csv$/,
+        use: ["csv-loader"],
+      },
     ],
   },
 };
