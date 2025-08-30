@@ -1,3 +1,4 @@
+import "./css/style.css";
 import Post from "./post.js";
 
 const post = new Post("Webpack Post Title!");
