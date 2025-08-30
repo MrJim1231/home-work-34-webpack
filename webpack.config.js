@@ -19,6 +19,15 @@ export default {
     filename: "[name].[hash].js",
     // clean: true,
   },
+  resolve: {
+    extensions: [".js", ".json", ".jsx", ".ts", ".tsx"],
+    alias: {
+      "@": path.resolve(__dirname, "src"),
+      "@model": path.resolve(__dirname, "src/model"),
+      "@css": path.resolve(__dirname, "src/css"),
+      "@assets": path.resolve(__dirname, "src/assets"),
+    },
+  },
   plugins: [
     new HtmlWebpackPlugin({
       template: "./index.html",
