@@ -1,5 +1,6 @@
 import path from "path";
 import HtmlWebpackPlugin from "html-webpack-plugin";
+import { CleanWebpackPlugin } from "clean-webpack-plugin";
 
 export default {
   mode: "development",
@@ -10,11 +11,11 @@ export default {
   output: {
     path: path.resolve("dist"),
     filename: "[name].[contenthash].js",
-    clean: true,
   },
   plugins: [
     new HtmlWebpackPlugin({
       template: "./src/index.html",
     }),
+    new CleanWebpackPlugin(),
   ],
 };
