@@ -45,6 +45,10 @@ export default {
           filename: "assets/fonts/[name].[hash][ext]",
         },
       },
+      {
+        test: /\.xml$/,
+        use: ["xml-loader"],
+      },
     ],
   },
 };
